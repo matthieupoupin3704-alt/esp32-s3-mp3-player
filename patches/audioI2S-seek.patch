@@ -1,0 +1,58 @@
+Patch: ESP32-audioI2S 3.4.5 seek / early-EOF fix
+=================================================
+
+Target file:
+  .pio/libdeps/<env>/ESP32-audioI2S/src/Audio.cpp
+
+Problem:
+  newInBuffStart() returns an ABSOLUTE file position, but m_audioDataReadPtr
+  counts bytes RELATIVE to m_audioDataStart (playAudioData treats it as eof
+  when m_audioDataSize <= m_audioDataReadPtr). Assigning the absolute value
+  made eof fire m_audioDataStart bytes (= ID3 tag, incl. cover art) too early
+  after every seek, so tracks ended prematurely.
+
+Fix:
+  Convert the absolute newFilePos into a value relative to m_audioDataStart
+  at both seek sites (processLocalFile and playWebFile).
+
+There are two occurrences, one in processLocalFile() (~line 4090) and one in
+playWebFile() (~line 4281). In each, replace the raw assignment with the
+relative form shown below.
+
+--- SITE 1: processLocalFile() ---
+
+Before:
+        m_haveNewFilePos = m_prlf.newFilePos;
+        m_audioDataReadPtr = m_prlf.newFilePos;
+        m_resumeFilePos = -1;
+
+After:
+        m_haveNewFilePos = m_prlf.newFilePos;
+        // PATCH: newInBuffStart() returns an ABSOLUTE file position, but
+        // m_audioDataReadPtr counts bytes RELATIVE to m_audioDataStart
+        // (see playAudioData: eof when m_audioDataSize <= m_audioDataReadPtr).
+        // Assigning the absolute value made eof fire m_audioDataStart bytes
+        // (= ID3 tag incl. cover art) too early after every seek.
+        m_audioDataReadPtr = (m_prlf.newFilePos > (int32_t)m_audioDataStart)
+                                 ? m_prlf.newFilePos - m_audioDataStart : 0;
+        m_resumeFilePos = -1;
+
+--- SITE 2: playWebFile() ---
+
+Before:
+        m_haveNewFilePos = m_pwf.newFilePos;
+        m_audioDataReadPtr = m_pwf.newFilePos;
+        m_resumeFilePos = -1;
+
+After:
+        m_haveNewFilePos = m_pwf.newFilePos;
+        // PATCH: same absolute/relative mismatch as in processLocalFile()
+        m_audioDataReadPtr = (m_pwf.newFilePos > (int32_t)m_audioDataStart)
+                                 ? m_pwf.newFilePos - m_audioDataStart : 0;
+        m_resumeFilePos = -1;
+
+When to re-apply:
+  Any time .pio/libdeps is wiped (pio pkg update, pio run --target clean that
+  removes deps, or a fresh checkout). Search Audio.cpp for the two
+  "m_audioDataReadPtr = ...newFilePos;" assignments and swap them for the
+  relative form. The "PATCH:" comment marks a successful application.
