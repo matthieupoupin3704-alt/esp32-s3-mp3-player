@@ -74,6 +74,98 @@ To apply, open
 `playWebFile()`), and replace them with the relative form documented in the
 patch file. A `PATCH:` comment marks a successful application.
 
+## Design notes
+
+### Board
+
+This revision is a carrier board: every functional block is a breakout module
+on 2.54 mm headers (ESP32-S3 Super Mini, MAX98357A, PCM5102, TP4056, MT3608,
+DRV2605, SD reader, KY-040). Only the two Kailh switches, two resistors and
+the test points are discrete. That kept the first PCB cheap and reworkable at
+the cost of thickness and a lot of header height.
+
+Schematic and BOM are in [`hardware/`](hardware/).
+
+### Audio path
+
+The MAX98357A (speaker amp) and PCM5102 (DAC to the 3.5 mm jack) share one I2S
+bus, BCLK 1 / LRC 2 / DIN 3. Muting the speaker goes through the MAX98357A
+`SD` pin rather than reconfiguring I2S.
+
+PCM5102 `SCK` is tied to GND, which puts it in SCK-less mode: the internal PLL
+recovers the clock from BCK after 16 LRCK periods, so the ESP32 never has to
+produce an MCLK.
+
+`XSMT` is on +3.3 V, not +5 V. Absolute maximum on that pin is DVDD + 0.3 V =
+3.6 V; it was on +5 V in the first schematic revision and moved before
+ordering. Since it is held high permanently, the jack is always live and both
+outputs can play at once, which was accepted instead of adding a mute circuit.
+
+MAX98357A `GAIN` is left floating, which is a defined 9 dB, not a don't-care.
+
+### GPIO43 drives the amplifier shutdown
+
+Pin budget put the MAX98357A `SD` line on GPIO43, which is also UART0 TX. The
+S3 writes its boot log there on every reset and the amplifier hears it as
+toggling. Handled in firmware with `CORE_DEBUG_LEVEL=0` and USB CDC as the
+console. On an S3, GPIO43/44 are best treated as unavailable.
+
+### Power
+
+The Super Mini's own LiPo charger is limited to ~300 mA, so the cell goes to an
+external TP4056 (1 A, DW01A protection) and an MT3608 boost feeds 5 V back into
+the board. Only one charger is wired to the cell.
+
+The MT3608 in SOT-23 is a ~1 A continuous part in practice despite the 2 A on
+the datasheet; the limit is thermal.
+
+The TP4056 USB-C breakout will not charge from a Steam Deck charger, while
+charging fine from every other USB-A and USB-C supply. Not a fault: the module
+does have its CC resistors, otherwise no USB-C source would work at all. A
+strict 45 W PD charger just refuses to emit legacy 5 V without a full PD
+handshake. Diagnosis was a multimeter on IN+/IN- reading 0 V. On a future board
+with a bare TP4056, fit the two 5.1 kΩ CC pull-downs yourself.
+
+### Display
+
+The OLED is not on the PCB. It is screwed to the top wall of the enclosure and
+reaches the board over four flying wires (GND, VCC, SCL, SDA); I2C at 400 kHz
+is fine over the 10-20 cm involved. It is mounted portrait (`U8G2_R1`), so the
+usable area is 64 px wide by 128 px tall and the player layout is built around
+that.
+
+### Cover art
+
+Album art comes out of ID3v2 `APIC` frames and has to land on a 1-bit panel:
+
+1. parse the `APIC` frame directly off the SD card,
+2. decode with JPEGDEC to RGB565, letting it choose the scale factor from the
+   source resolution,
+3. nearest-neighbour downscale to 56x56 greyscale,
+4. stretch the histogram to 0-255, threshold on the median,
+5. Floyd-Steinberg dither to 1-bit, drawn as an XBM.
+
+A fixed threshold turns most covers into a black or white blob, so the stretch
+plus median threshold is what makes both dark and bright artwork readable, and
+the dithering is what conveys gradients on a panel with no grey. Heavily
+saturated covers still come out poorly.
+
+### Seek
+
+Seeking exposed the ESP32-audioI2S bug described above. Two related traps in
+the same library: `setTimeOffset()` calls `stopSong()` when the computed time
+runs past the end of the track, so `setAudioPlayTime()` (which clamps) is the
+right call for scrubbing.
+
+Frame-accurate scrubbing would need a low-level decoder (libmad, helix) driven
+frame by frame. What is implemented is a scrub *effect* instead: a wow/flutter
+delay line plus LCG scratch noise over the seek, at three speeds.
+
+### Storage
+
+The card runs in SD_MMC 1-bit mode (CLK 11 / CMD 12 / D0 10) at 40 MHz rather
+than over SPI: faster for the same three wires, and it leaves SPI free.
+
 ## Project layout
 
 ```
@@ -87,14 +179,29 @@ src/
   input.*         encoder (ISR quadrature) + button decoding
   haptic.*        DRV2605 patterns
   i2c.*           shared I2C bus init
-  leds.*          WS2812B stub (FastLED, not yet active)
+  leds.*          WS2812B stub (empty; FastLED commented out of lib_deps)
 patches/
   audioI2S-seek.patch
+hardware/
+  schematic.pdf   KiCad schematic export
+  bom.csv         bill of materials
 ```
 
 ## Roadmap
 
-- WS2812B LED effects (stub present).
+- WS2812B LED effects: `src/leds.*` is an empty stub and FastLED is commented
+  out of `lib_deps`; both come back when the strip is wired.
 - EQ presets (audio wrapper supports `setTone`).
 - OLED waveform (needs RMS extraction).
 - Screen saver, M3U playlists, ReplayGain.
+- Enclosure: PLA case is modelled but not printed yet.
+
+## Status
+
+Firmware runs on the assembled board (PCB from JLCPCB, 2 layers, HASL). The
+enclosure is modelled but not printed, so there are no photos of a finished
+unit yet.
+
+## License
+
+MIT, see [LICENSE](LICENSE).

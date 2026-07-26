@@ -28,7 +28,10 @@ bool     audio_is_playing();
 uint32_t audio_get_duration();
 const std::vector<uint8_t>& audio_get_cover();
 void audio_extract_cover(const char* path);
-void audio_process_i2s_data(int32_t* outBuff, int16_t* validSamples, bool* continuesI2S);
+// Weak hook called by ESP32-audioI2S on every I2S buffer, after volume and
+// equalizer. Signature must match Audio.h exactly. Used here for crossfade
+// and the scrub effect.
+void audio_process_i2s(int32_t* outBuff, int16_t validSamples, bool* continuesI2S);
 void audio_seek(int seconds);
 void audio_seek_reset_estimate();
 // speed = current seek delta (1/3/8): scales wobble, noise and volume dip
