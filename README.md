@@ -129,11 +129,14 @@ pull-downs yourself.
 
 ### Display
 
-The OLED is not on the PCB. It reaches the board over four flying wires (GND,
-VCC, SCL, SDA) and is meant to be screwed to the top wall of the enclosure;
-I2C at 400 kHz is fine over the 10-20 cm involved. It is mounted portrait
-(`U8G2_R1`), so the usable area is 64 px wide by 128 px tall and the player
-layout is built around that.
+The OLED is not part of the PCB footprint. It plugs into a 1x4 female header
+(J14: GND, VCC, SCL, SDA) that deliberately holds it as high as possible above
+the board, so the panel sits close to the top face of the future enclosure
+rather than deep inside it. The cost is stack height: that header is one of
+the reasons this build is thicker than it needs to be.
+
+The panel is mounted portrait (`U8G2_R1`), so the usable area is 64 px wide by
+128 px tall and the player layout is built around that.
 
 ### Cover art
 
