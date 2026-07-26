@@ -119,12 +119,13 @@ the board. Only one charger is wired to the cell.
 The MT3608 in SOT-23 is a ~1 A continuous part in practice despite the 2 A on
 the datasheet; the limit is thermal.
 
-The TP4056 USB-C breakout will not charge from a Steam Deck charger, while
-charging fine from every other USB-A and USB-C supply. Not a fault: the module
-does have its CC resistors, otherwise no USB-C source would work at all. A
-strict 45 W PD charger just refuses to emit legacy 5 V without a full PD
-handshake. Diagnosis was a multimeter on IN+/IN- reading 0 V. On a future board
-with a bare TP4056, fit the two 5.1 kΩ CC pull-downs yourself.
+The TP4056 USB-C breakout charges from most USB-A and USB-C supplies but stays
+dead on some high-wattage USB-C PD chargers, reading 0 V on IN+/IN- with a
+multimeter. Not a module fault: it does carry its CC resistors, otherwise no
+USB-C source would work at all. Chargers that implement PD strictly will not
+emit legacy 5 V until a full PD handshake happens, and this module never
+negotiates one. On a future board with a bare TP4056, fit the two 5.1 kΩ CC
+pull-downs yourself.
 
 ### Display
 
