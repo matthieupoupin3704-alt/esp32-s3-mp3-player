@@ -84,7 +84,7 @@ DRV2605, SD reader, KY-040). Only the two Kailh switches, two resistors and
 the test points are discrete. That kept the first PCB cheap and reworkable at
 the cost of thickness and a lot of header height.
 
-Schematic and BOM are in [`hardware/`](hardware/).
+Schematic, BOM and fabrication files are in [`hardware/`](hardware/).
 
 ### Audio path
 
@@ -129,11 +129,11 @@ pull-downs yourself.
 
 ### Display
 
-The OLED is not on the PCB. It is screwed to the top wall of the enclosure and
-reaches the board over four flying wires (GND, VCC, SCL, SDA); I2C at 400 kHz
-is fine over the 10-20 cm involved. It is mounted portrait (`U8G2_R1`), so the
-usable area is 64 px wide by 128 px tall and the player layout is built around
-that.
+The OLED is not on the PCB. It reaches the board over four flying wires (GND,
+VCC, SCL, SDA) and is meant to be screwed to the top wall of the enclosure;
+I2C at 400 kHz is fine over the 10-20 cm involved. It is mounted portrait
+(`U8G2_R1`), so the usable area is 64 px wide by 128 px tall and the player
+layout is built around that.
 
 ### Cover art
 
@@ -186,6 +186,8 @@ patches/
 hardware/
   schematic.pdf   KiCad schematic export
   bom.csv         bill of materials
+  gerbers.zip     fabrication files (copper, mask, paste, silkscreen,
+                  edge cuts, drill), as sent to the fab
 ```
 
 ## Roadmap
@@ -195,13 +197,13 @@ hardware/
 - EQ presets (audio wrapper supports `setTone`).
 - OLED waveform (needs RMS extraction).
 - Screen saver, M3U playlists, ReplayGain.
-- Enclosure: PLA case is modelled but not printed yet.
+- Enclosure: CAD is in progress, nothing printed yet.
 
 ## Status
 
 Firmware runs on the assembled board (PCB from JLCPCB, 2 layers, HASL). The
-enclosure is modelled but not printed, so there are no photos of a finished
-unit yet.
+enclosure CAD is still in progress and nothing has been printed, so there are
+no photos of a finished unit yet.
 
 ## License
 
