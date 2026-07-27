@@ -229,7 +229,7 @@ hardware/
 ## Roadmap
 
 - WS2812B LED effects: `src/leds.*` is an empty stub and FastLED is commented
-  out of `lib_deps`; both come back when the strip is wired.
+  out of `lib_deps`; both come back when the LEDs are wired.
 - EQ presets (audio wrapper supports `setTone`).
 - OLED waveform (needs RMS extraction).
 - Screen saver, M3U playlists, ReplayGain.
