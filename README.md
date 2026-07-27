@@ -104,11 +104,6 @@ PCM5102 `SCK` is tied to GND, which puts it in SCK-less mode: the internal PLL
 recovers the clock from BCK after 16 LRCK periods, so the ESP32 never has to
 produce an MCLK.
 
-`XSMT` is on +3.3 V, not +5 V. Absolute maximum on that pin is DVDD + 0.3 V =
-3.6 V; it was on +5 V in the first schematic revision and moved before
-ordering. Since it is held high permanently, the jack is always live and both
-outputs can play at once, which was accepted instead of adding a mute circuit.
-
 MAX98357A `GAIN` is left floating, which is a defined 9 dB, not a don't-care.
 
 ### GPIO43 drives the amplifier shutdown
