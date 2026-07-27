@@ -18,7 +18,7 @@ duplicate cleanup.
 | I2S DAC           | I2S       | BCLK 1, LRC 2, DIN 3            |
 | Rotary encoder    | GPIO      | CLK 5, DT 6, SW 44             |
 | Next / Prev btns  | GPIO      | NEXT 7, PREV 8                  |
-| WS2812B strip     | GPIO      | (stubbed, not yet wired)        |
+| WS2812B (6×)      | GPIO      | (stubbed, not yet wired)        |
 
 The OLED is mounted in portrait (`U8G2_R1`): 64 px wide x 128 px tall.
 
