@@ -6,6 +6,8 @@ microSD card (SD_MMC), decodes embedded cover art, and offers a menu-driven UI
 with playlists, favorites, sleep timer, brightness control, and automatic
 duplicate cleanup.
 
+![PCB 3D render](images/pcb-iso.png)
+
 ## Hardware
 
 | Peripheral        | Interface | Pins (GPIO)                     |
@@ -25,6 +27,12 @@ The OLED is mounted in portrait (`U8G2_R1`): 64 px wide x 128 px tall.
 - **ESP32-S3FH4R2** Super Mini: 4 MB flash (QD), 2 MB PSRAM.
 - PlatformIO env `esp32s3_supermini`, board `esp32-s3-devkitc1-n4r2`.
 - USB CDC on boot, partition scheme `huge_app.csv`.
+
+### Renders
+
+| Top | Bottom |
+|-----|--------|
+| ![Top](images/pcb-top.png) | ![Bottom](images/pcb-bottom.png) |
 
 ## Features
 
