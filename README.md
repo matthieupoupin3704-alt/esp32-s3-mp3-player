@@ -47,17 +47,16 @@ survive individual listings going down.
 |---------------|------|-----------|---------|
 | ESP32-S3 Super Mini | Main MCU (4 MB flash, 2 MB PSRAM) | n/a | [search](https://www.aliexpress.com/wholesale?SearchText=ESP32-S3+Super+Mini) |
 | MAX98357A | I2S class-D amp → speaker | I2S | [search](https://www.aliexpress.com/wholesale?SearchText=MAX98357A+module) |
-| PCM5102 | I2S DAC → 3.5 mm jack | I2S | [search](https://www.aliexpress.com/wholesale?SearchText=PCM5102+module) |
+| PCM5102 | I2S DAC (3.5 mm jack on-module) | I2S | [search](https://www.aliexpress.com/wholesale?SearchText=PCM5102+module) |
 | SH1106 OLED 1.3" 128×64 | Display | I2C | [search](https://www.aliexpress.com/wholesale?SearchText=SH1106+1.3+OLED+I2C) |
 | KY-040 | Rotary encoder (nav / volume) | GPIO | [search](https://www.aliexpress.com/wholesale?SearchText=KY-040+rotary+encoder) |
-| DRV2605 | Haptic driver | I2C | [search](https://www.aliexpress.com/wholesale?SearchText=DRV2605L+module) |
+| DRV2605 | Haptic driver | I2C | [search](https://www.aliexpress.com/wholesale?SearchText=DRV2605+module) |
 | micro-SD module | MP3 library storage | SPI / SD_MMC | [search](https://www.aliexpress.com/wholesale?SearchText=micro+SD+card+module+SPI) |
 | TP4056 | LiPo charger + protection | n/a | [search](https://www.aliexpress.com/wholesale?SearchText=TP4056+USB-C+module) |
 | MT3608 | Boost 3.7 V → 5 V | n/a | [search](https://www.aliexpress.com/wholesale?SearchText=MT3608+step+up+module) |
 | LiPo 3.7 V 1000 mAh | Battery | n/a | [search](https://www.aliexpress.com/wholesale?SearchText=LiPo+3.7V+1000mAh) |
-| Speaker 4 Ω 3 W Ø40 mm | Internal audio out | n/a | [search](https://www.aliexpress.com/wholesale?SearchText=speaker+4ohm+3W+40mm) |
-| 3.5 mm jack | Headphone out | n/a | [search](https://www.aliexpress.com/wholesale?SearchText=3.5mm+audio+jack+PCB) |
-| 6× WS2812B | Ambient LEDs | GPIO (330 Ω) | [search](https://www.aliexpress.com/wholesale?SearchText=WS2812B) |
+| Speaker 4 Ω 3 W (square) | Internal audio out | n/a | [search](https://www.aliexpress.com/wholesale?SearchText=speaker+4ohm+3W+square) |
+| 6× WS2812B (individual) | Ambient LEDs | GPIO (330 Ω) | [search](https://www.aliexpress.com/wholesale?SearchText=WS2812B+individual+LED) |
 | 2× Kailh Choc v2 | Transport buttons | GPIO | [search](https://www.aliexpress.com/wholesale?SearchText=Kailh+Choc+v2) |
 | 1027 vibration motor | Haptic feedback | n/a | [search](https://www.aliexpress.com/wholesale?SearchText=1027+vibration+motor) |
 | R1 330 Ω, R2 10 kΩ | WS2812B series / encoder pull | n/a | any |
