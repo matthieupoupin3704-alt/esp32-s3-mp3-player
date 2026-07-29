@@ -34,6 +34,12 @@ The OLED is mounted in portrait (`U8G2_R1`): 64 px wide x 128 px tall.
 |-----|--------|
 | ![Top](images/pcb-top.png) | ![Bottom](images/pcb-bottom.png) |
 
+Copper and outline, straight from the layout editor:
+
+| Front | Back |
+|-------|------|
+| ![F.Cu](images/pcb-layout-top.png) | ![B.Cu](images/pcb-layout-bottom.png) |
+
 ## Bill of materials
 
 The v1 board is a **carrier for off-the-shelf breakout modules**, not an
