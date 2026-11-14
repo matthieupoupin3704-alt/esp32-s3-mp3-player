@@ -36,12 +36,10 @@ The OLED is mounted in portrait (`U8G2_R1`): 64 px wide x 128 px tall.
 
 ## Bill of materials
 
-The v1 board is a **carrier for off-the-shelf breakout modules**, not an
-assembled PCB. It fabricates bare; you solder the 2.54 mm headers and plug the
-modules in. Only the two Kailh switches, two resistors and the test points are
-discrete. The trade-off is deliberate: cheap, repairable, and hand-buildable,
-at the cost of vertical stack height. Links point to generic searches so they
-survive individual listings going down.
+The v1 board is a carrier for off-the-shelf breakout modules, not an assembled
+PCB: it is ordered bare, then the 2.54 mm headers are soldered and the modules
+plugged in (see [Design notes](#board-1)). The links point to generic searches
+so that they keep working when individual listings disappear.
 
 | Module / part | Role | Interface | Find it |
 |---------------|------|-----------|---------|
@@ -91,12 +89,12 @@ pio run --target upload    # flash
 pio device monitor         # serial @ 115200
 ```
 
-## IMPORTANT: local patch to ESP32-audioI2S
+## Local patch to ESP32-audioI2S (required)
 
 This project pins `ESP32-audioI2S` at tag `3.4.5` and applies a **local patch**
-to fix an early-EOF bug on seek (tracks ended ID3-tag-size too early because a
-seek set `m_audioDataReadPtr` to an absolute file position where a value
-relative to `m_audioDataStart` was expected).
+to fix an early end-of-file bug after a seek: tracks stopped early, by the size
+of the ID3 tag, because a seek set `m_audioDataReadPtr` to an absolute file
+position where a value relative to `m_audioDataStart` was expected.
 
 The patch lives in [`patches/audioI2S-seek.patch`](patches/audioI2S-seek.patch).
 It edits a file **under `.pio/libdeps/`, which is gitignored**, so it does not
@@ -116,11 +114,11 @@ patch file. A `PATCH:` comment marks a successful application.
 
 ### Board
 
-This revision is a carrier board: every functional block is a breakout module
-on 2.54 mm headers (ESP32-S3 Super Mini, MAX98357A, PCM5102, TP4056, MT3608,
-DRV2605, SD reader, KY-040). Only the two Kailh switches, two resistors and
-the test points are discrete. That kept the first PCB cheap and reworkable at
-the cost of thickness and a lot of header height.
+Every functional block is a breakout module on 2.54 mm headers (ESP32-S3 Super
+Mini, MAX98357A, PCM5102, TP4056, MT3608, DRV2605, SD reader, KY-040). Only the
+two Kailh switches, two resistors and the test points are discrete parts. This
+kept the first PCB cheap, repairable and easy to assemble by hand, at the cost
+of thickness: the headers add a lot of height.
 
 Schematic, BOM and fabrication files are in [`hardware/`](hardware/).
 
@@ -168,8 +166,8 @@ the board, so the panel sits close to the top face of the future enclosure
 rather than deep inside it. The cost is stack height: that header is one of
 the reasons this build is thicker than it needs to be.
 
-The panel is mounted portrait (`U8G2_R1`), so the usable area is 64 px wide by
-128 px tall and the player layout is built around that.
+The player layout is designed for the portrait orientation described in
+[Hardware](#hardware).
 
 ### Cover art
 
@@ -233,7 +231,7 @@ hardware/
 - EQ presets (audio wrapper supports `setTone`).
 - OLED waveform (needs RMS extraction).
 - Screen saver, M3U playlists, ReplayGain.
-- Enclosure: CAD is in progress, nothing printed yet.
+- Enclosure (see [Status](#status)).
 
 ## Status
 
