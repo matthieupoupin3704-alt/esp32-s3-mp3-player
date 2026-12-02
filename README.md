@@ -6,6 +6,12 @@ microSD card (SD_MMC), decodes embedded cover art, and offers a menu-driven UI
 with playlists, favorites, sleep timer, brightness control, and automatic
 duplicate cleanup.
 
+![Player running on the assembled board](images/player-photo.jpg)
+
+[![Demo](images/player-demo.gif)](images/player-demo.mp4)
+
+*The v1 board powered up: OLED showing the cover art, title, artist and seek bar (photo), and a short demo clip (click for the MP4).*
+
 ![PCB 3D render](images/pcb-iso.png)
 
 ## Hardware
