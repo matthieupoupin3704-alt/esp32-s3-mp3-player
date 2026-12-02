@@ -8,7 +8,7 @@ duplicate cleanup.
 
 <p align="center"><img src="images/player-photo.jpg" alt="Player running on the assembled board" width="320"></p>
 
-<p align="center"><video src="images/player-demo.mp4" width="320" controls muted loop></video></p>
+https://github.com/user-attachments/assets/2c6d6b32-9209-4641-a1b5-2b4ed953e49c
 
 *The v1 board powered up: OLED showing the cover art, title, artist and seek bar (photo), and a short demo clip ([MP4](images/player-demo.mp4) if the player does not load).*
 
